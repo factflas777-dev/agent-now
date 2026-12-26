@@ -771,7 +771,7 @@ package.json               # scripts: typecheck, test, lint, render, pipeline su
    - Zernio payload builders (Instagram + YouTube fields, tags ≤ 500 chars, title truncation) and idempotency keys.
    - Telegram callback parsing; Worker handler tests with mocked KV/fetch: secret header required, allowlisted user/chat, dedupe, rate cap, dispatch payload shape.
 2. **Fixture integration test:**
-   - Committed fixture day under `tests/fixtures/day-001/` (sample candidates + prewritten plan/scripts/fact-check) drives assets → audio (fixture WAV/audio timing in CI; real Kokoro TTS in local and Phase 2 acceptance runs) → Remotion render → QA report.
+   - Committed fixture day under `pipeline/test/fixtures/day-001/` (sample candidates + prewritten plan/scripts/fact-check) drives assets → audio (fixture WAV/audio timing in CI; real Kokoro TTS in local and Phase 2 acceptance runs) → Remotion render → QA report.
    - A `DRY_RUN=1` mode uses fixture model outputs or real OpenCode if keys are present, skips live Telegram/Zernio, and outputs local MP4s.
 3. **Render contract test (CI smoke):**
    - 5-second Remotion composition using bundled fonts renders successfully at 1080×1920; `ffprobe` confirms codec/fps/audio.
