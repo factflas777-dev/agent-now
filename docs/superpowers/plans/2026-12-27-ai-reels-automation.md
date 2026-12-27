@@ -9474,8 +9474,8 @@ class FakeKv implements KVNamespaceLike {
   async delete(key: string): Promise<void> { this.store.delete(key); }
 }
 
-type TgCall = { method: string; body: Record<string, any> };
-type DispatchCall = { eventType: string; payload: Record<string, any>; auth: string | null };
+type TgCall = { method: string; body: Record<string, unknown> };
+type DispatchCall = { eventType: string; payload: Record<string, unknown>; auth: string | null };
 
 function harness(opts: { dispatchStatus?: number; tgFailSend?: boolean } = {}) {
   const kv = new FakeKv();
@@ -9485,7 +9485,7 @@ function harness(opts: { dispatchStatus?: number; tgFailSend?: boolean } = {}) {
   const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const url = String(input);
     const headers = new Headers(init?.headers);
-    const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, any>) : {};
+    const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : {};
     if (url.startsWith("https://api.telegram.org/bot123:test/")) {
       const method = url.slice(url.lastIndexOf("/") + 1);
       tgCalls.push({ method, body });
@@ -9496,7 +9496,7 @@ function harness(opts: { dispatchStatus?: number; tgFailSend?: boolean } = {}) {
       return new Response(JSON.stringify({ ok: true, result }), { status: 200, headers: { "Content-Type": "application/json" } });
     }
     if (url === "https://api.github.com/repos/owner/repo/dispatches") {
-      dispatches.push({ eventType: body.event_type, payload: body.client_payload, auth: headers.get("Authorization") });
+      dispatches.push({ eventType: body.event_type as string, payload: body.client_payload as Record<string, unknown>, auth: headers.get("Authorization") });
       const status = opts.dispatchStatus ?? 204;
       return status === 204 ? new Response(null, { status: 204 }) : new Response("dispatch failed", { status });
     }
