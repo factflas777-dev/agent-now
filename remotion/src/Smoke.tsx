@@ -1,16 +1,17 @@
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { BrandConfig } from "../../pipeline/src/config";
 import { Backdrop } from "./components/Backdrop";
 import { ensureFonts } from "./fonts";
 import { fontFamily } from "./theme";
 
 ensureFonts();
-export const Smoke: React.FC<{ brand: BrandConfig }> = ({ brand }) => {
+export const Smoke: React.FC<{ brand: BrandConfig; audioSrc?: string }> = ({ brand, audioSrc }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const progress = frame / (fps * 5);
   return (
     <AbsoluteFill>
+      {audioSrc ? <Audio src={staticFile(audioSrc)} /> : null}
       <Backdrop brand={brand} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 30, color: brand.colors.text }}>
         <div style={{ fontFamily: fontFamily("headline"), fontWeight: 700, fontSize: 110 }}>{brand.name}</div>
