@@ -14,6 +14,7 @@
     "pipeline": "tsx pipeline/src/cli.ts",
     "daily": "tsx pipeline/src/cli.ts daily",
     "preflight": "tsx pipeline/src/cli.ts preflight",
+    "fonts": "node scripts/copy-fonts.mjs",
     "render:smoke": "tsx pipeline/src/render/smoke.ts",
     "worker:dev": "wrangler dev bridge/src/index.ts --config bridge/wrangler.toml",
     "worker:deploy": "wrangler deploy bridge/src/index.ts --config bridge/wrangler.toml"
