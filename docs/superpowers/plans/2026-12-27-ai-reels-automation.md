@@ -2585,6 +2585,7 @@ export type AssetsManifest = z.infer<typeof AssetsManifestSchema>;
 
 export const RenderAssetSchema = z.object({ src: z.string().nullable(), sourceUrl: z.string().nullable(), capturedAt: z.string().nullable(), fallback: z.boolean() });
 export const RenderSceneSchema = TimelineSceneSchema.extend({ asset: RenderAssetSchema.nullable() });
+export type RenderScene = z.infer<typeof RenderSceneSchema>;
 export const RenderPropsSchema = z.object({
   draftId: z.string().min(1), day: z.string().min(1), format: DraftFormatSchema, brand: BrandSchema,
   loop: z.object({ enabled: z.boolean(), openingHookLine: z.string(), closingBridgeLine: z.string(), visualLoopMotif: z.string() }),
