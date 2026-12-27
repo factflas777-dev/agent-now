@@ -1,0 +1,222 @@
+name: Daily pipeline
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run the offline fixture dry run instead of the live stages"
+        type: boolean
+        default: false
+      date:
+        description: "Live IST day (YYYY-MM-DD); empty means today in IST. Ignored when dry_run is enabled."
+        type: string
+        default: ""
+      force:
+        description: "Run even if state/runs/<date>.json already records a live run"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - name: Prepare Remotion toolchain
+        run: |
+          npm run fonts
+          npx remotion browser ensure
+      - name: Run offline fixture dry run
+        run: npm run daily -- --dry-run
+      - name: Upload dry-run artifact
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-reels-dry-run
+          path: work/dry-run/**
+          retention-days: 14
+          if-no-files-found: warn
+
+  live:
+    if: ${{ github.event_name == 'schedule' || inputs.dry_run != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - name: Resolve IST day and guard duplicate live runs
+        id: day
+        env:
+          REQUESTED_DATE: ${{ inputs.date }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          DAY="$REQUESTED_DATE"
+          if [ -z "$DAY" ]; then DAY="$(TZ=Asia/Kolkata date +%F)"; fi
+          if ! printf '%s' "$DAY" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
+            echo "::error::date input must be YYYY-MM-DD, got: ${DAY}"
+            exit 1
+          fi
+          echo "day=${DAY}" >> "$GITHUB_OUTPUT"
+          if [ -f "state/runs/${DAY}.json" ] && [ "$FORCE" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "A live run for ${DAY} is already recorded in state/runs/${DAY}.json. Re-dispatch with force=true to run again." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install OpenCode CLI
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        run: npm install --global @opencode/cli@2
+      - name: Cache Playwright Chromium
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Playwright Chromium
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        run: npx playwright install --with-deps chromium
+      - name: Cache Kokoro TTS model
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: kokoro-82m-q8-v1
+      - name: Reconcile prior posts
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: npm run pipeline -- reconcile --date "$DAY"
+      - name: Collect sources
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+        run: npm run pipeline -- collect --date "$DAY"
+      - name: Editorial plan and scripts
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENCODE_MODEL: ${{ vars.OPENCODE_MODEL }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: npm run pipeline -- editorial --date "$DAY"
+      - name: Fact-check scripts
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENCODE_MODEL: ${{ vars.OPENCODE_MODEL }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: npm run pipeline -- factcheck --date "$DAY"
+      - name: Capture assets
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+        run: npm run pipeline -- assets --date "$DAY"
+      - name: Synthesize audio and captions
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+        run: npm run pipeline -- audio --date "$DAY"
+      - name: Prepare Remotion toolchain
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        run: |
+          npm run fonts
+          npx remotion browser ensure
+      - name: Render reels
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+        run: npm run pipeline -- render --date "$DAY"
+      - name: QA checks
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+        run: npm run pipeline -- qa --date "$DAY"
+      - name: Stage media and schedule auto post
+        if: ${{ steps.day.outputs.skip != 'true' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: npm run pipeline -- stage --date "$DAY"
+      - name: Send previews and alerts
+        if: ${{ always() && steps.day.outputs.skip != 'true' && steps.day.outputs.day != '' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: npm run pipeline -- notify --date "$DAY"
+      - name: Commit state and content
+        if: ${{ always() && steps.day.outputs.skip != 'true' && steps.day.outputs.day != '' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+        run: |
+          git config user.name "ai-reels-bot"
+          git config user.email "ai-reels-bot@users.noreply.github.com"
+          for dir in state content; do
+            if [ -e "$dir" ]; then git add -A "$dir"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No state or content changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(state): daily run ${DAY}"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+              exit 0
+            fi
+            git rebase --abort || true
+            if [ "$attempt" = "3" ]; then
+              echo "::error::git pull --rebase failed after 3 attempts"
+              exit 1
+            fi
+            sleep 5
+          done
+      - name: Upload reel artifact
+        if: ${{ always() && steps.day.outputs.skip != 'true' && steps.day.outputs.day != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-reels-${{ steps.day.outputs.day }}
+          path: |
+            work/*/output/**
+            work/*/assets/**
+            work/*/qa/**
+            work/editorial/plan.json
+            work/candidates.json
+          retention-days: 14
+          if-no-files-found: warn

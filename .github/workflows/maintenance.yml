@@ -1,0 +1,77 @@
+name: Maintenance
+
+on:
+  schedule:
+    - cron: "45 3 * * *"
+    - cron: "30 14 * * *"
+  workflow_dispatch:
+    inputs:
+      remind:
+        description: "Send the pending-approval reminder and expire stale drafts (same as the 20:00 IST run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maintenance
+  cancel-in-progress: false
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # 09:15 IST: reconcile scheduled/publishing drafts. 20:00 IST: runMaintenance reconciles first,
+      # then expires stale drafts and sends the one reminder. Manual dispatch runs maintenance
+      # (reconcile + expiry) and sends reminders only when remind=true.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Reconcile post statuses
+        if: ${{ github.event.schedule == '45 3 * * *' }}
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: npm run pipeline -- reconcile
+      - name: Expire stale drafts and send reminders
+        if: ${{ github.event.schedule == '30 14 * * *' || github.event_name == 'workflow_dispatch' }}
+        env:
+          REMIND: ${{ github.event.schedule == '30 14 * * *' || inputs.remind == true }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "$REMIND" = "true" ]; then
+            npm run pipeline -- maintenance --remind
+          else
+            npm run pipeline -- maintenance
+          fi
+      - name: Commit state
+        if: ${{ always() }}
+        run: |
+          git config user.name "ai-reels-bot"
+          git config user.email "ai-reels-bot@users.noreply.github.com"
+          git add -A state 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(state): maintenance run ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+              exit 0
+            fi
+            git rebase --abort || true
+            if [ "$attempt" = "3" ]; then
+              echo "::error::git pull --rebase failed after 3 attempts"
+              exit 1
+            fi
+            sleep 5
+          done
