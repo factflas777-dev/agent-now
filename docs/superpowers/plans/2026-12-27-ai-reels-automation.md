@@ -4610,7 +4610,7 @@ describe("pHash and QA gates", () => {
   it("fails auto drafts that are not officially sourced, and flags malformed schemas", async () => {
     const rootDir = mkdtempSync(join(tmpdir(), "qa-"));
     const auto = renderedDraft(rootDir, "auto");
-    const report = await evaluate(rootDir, auto, { slot: "auto" });
+    const report = await evaluate(rootDir, auto, { slot: "auto", plan: { ...planEntry, draftId: auto.draftId, slot: "auto", primarySourceUrl: "https://news.example.com/deepseek-v4" } });
     expect(report.passed).toBe(false);
     expect(reasonsOf(report, "auto_eligibility")).toContain("primary_source_not_official");
     expect(report.checks.find((c) => c.id === "auto_eligibility")?.skipped).toBeUndefined();
@@ -4678,7 +4678,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { rmsDb } from "../audio/math";
 import type { AppConfig, PipelineConfig } from "../config";
-import { evaluateAutoEligibility, officialSourceUrlSet } from "../editorial/autoEligibility";
+import { evaluateAutoEligibility } from "../editorial/autoEligibility";
+import { officialSourceUrlSet } from "../editorial/engine";
 import { DraftScriptSchema, EditorialPlanDraftSchema, FactCheckResultSchema, type DraftScript, type EditorialPlan, type EditorialPlanDraft, type FactCheckResult } from "../editorial/schemas";
 import type { CollectResult } from "../sources/collect";
 import { canonicalizeUrl } from "../sources/normalize";
