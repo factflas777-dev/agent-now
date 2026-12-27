@@ -1,0 +1,13 @@
+name = "ai-reels-telegram-bridge"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Replace id/preview_id with the values from `npx wrangler kv namespace create APPROVAL_KV` (and `--preview`).
+[[kv_namespaces]]
+binding = "APPROVAL_KV"
+id = "00000000000000000000000000000000"
+preview_id = "00000000000000000000000000000000"
+
+# Secrets are set with `npx wrangler secret put <NAME> --config bridge/wrangler.toml` (never stored here):
+# TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, TELEGRAM_ALLOWED_USER_ID, TELEGRAM_CHAT_ID, GITHUB_REPO, GITHUB_DISPATCH_TOKEN
