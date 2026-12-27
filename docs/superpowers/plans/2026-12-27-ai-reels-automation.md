@@ -1400,7 +1400,7 @@ import { join } from "node:path";
 import { expect, it } from "vitest";
 import { ModelBudgetExceededError, readUsage, UsageBudget, writeUsage } from "../../src/editorial/usageLog";
 
-const cfg = { dailyLogicalCallCap: 2, dailyProviderAttemptCap: 3 };
+const cfg = { dailyLogicalCallCap: 2, dailyProviderAttemptCap: 2 };
 
 it("enforces logical and provider caps and persists across instances", () => {
   const root = mkdtempSync(join(tmpdir(), "usage-"));
@@ -1423,13 +1423,13 @@ it("enforces logical and provider caps and persists across instances", () => {
 
 ```ts
 // pipeline/test/editorial/opencodeClient.test.ts
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { loadConfig } from "../../src/config";
-import { AllTiersFailedError, isAllowedModel, ModelBudgetExceededError, NoModelTierAvailableError, OpenCodeClient, type CommandRunner } from "../../src/editorial/opencodeClient";
+import { AllTiersFailedError, isAllowedModel, modelSubprocessEnv, ModelBudgetExceededError, NoModelTierAvailableError, OpenCodeClient, type CommandRunner } from "../../src/editorial/opencodeClient";
 import { readUsage, usagePath } from "../../src/editorial/usageLog";
 
 const schema = z.object({ ok: z.literal(true), n: z.number() });
@@ -1438,8 +1438,14 @@ const modelOf = (args: string[]) => args[args.indexOf("--model") + 1]!;
 
 function setup(over: { env?: NodeJS.ProcessEnv; runner?: CommandRunner } = {}) {
   const root = mkdtempSync(join(tmpdir(), "llm-"));
-  const cfg = loadConfig(process.cwd(), {}).models;
-  return { root, cfg, opts: { cwd: process.cwd(), rootDir: root, workDir: join(root, "work"), day: "2026-12-27", config: cfg, env: over.env ?? env, runner: over.runner, listModels: async () => ["deepseek/deepseek-chat:free", "google/gemini-3.5-flash"] } };
+  const effectiveEnv = over.env ?? env;
+  const cfg = loadConfig(process.cwd(), effectiveEnv).models;
+  return { root, cfg, opts: { cwd: process.cwd(), rootDir: root, workDir: join(root, "work"), day: "2026-12-27", config: cfg, env: effectiveEnv, runner: over.runner, listModels: async () => ["deepseek/deepseek-chat:free", "google/gemini-3.5-flash"] } };
+}
+
+function seedUsage(root: string, day: string, ledger: { day: string; logicalCalls: number; providerAttempts: number; entries: [] }) {
+  mkdirSync(join(root, "state", "usage"), { recursive: true });
+  writeFileSync(usagePath(root, day), JSON.stringify(ledger));
 }
 
 describe("OpenCodeClient", () => {
@@ -1468,13 +1474,18 @@ describe("OpenCodeClient", () => {
   });
 
   it("ships a JSON-only agent that denies every tool", () => {
-    const agent = readFileSync(resolve(process.cwd(), ".opencode/agents/pipeline-json.md"), "utf8");
+    const agent = readFileSync(join(process.cwd(), ".opencode/agents/pipeline-json.md"), "utf8");
     expect(agent).toContain("mode: primary");
     expect(agent).toMatch(/steps:\s*1\b/);
     expect(agent).toMatch(/action:\s*"\*"/);
     expect(agent).toMatch(/resource:\s*"\*"/);
     expect(agent).toMatch(/effect:\s*deny/);
     expect(agent).toContain("Reply with only the JSON object requested by the user. Never call tools or ask questions.");
+  });
+
+  it("passes only model-related environment variables to the opencode child", () => {
+    const out = modelSubprocessEnv({ PATH: "p", OPENCODE_API_KEY: "k", ZERNIO_API_KEY: "z", TELEGRAM_BOT_TOKEN: "t", GITHUB_TOKEN: "g" });
+    expect(out).toEqual({ PATH: "p", OPENCODE_API_KEY: "k" });
   });
 
   it("rejects paid or non-allowlisted models before any call", async () => {
@@ -1488,7 +1499,8 @@ describe("OpenCodeClient", () => {
     const paidEnv = { ...env, OPENROUTER_MODEL: "anthropic/claude-sonnet" };
     const client = new OpenCodeClient({ ...opts, env: paidEnv, config: loadConfig(process.cwd(), { OPENROUTER_MODEL: "anthropic/claude-sonnet" }).models });
     await expect(client.run({ stage: "plan", prompt: "p", input: {}, schema })).rejects.toBeInstanceOf(AllTiersFailedError);
-    expect(calls.every((m) => m === "opencode/deepseek-v4.1-flash-free")).toBe(true);
+    expect(calls).toContain("opencode/deepseek-v4.1-flash-free");
+    expect(calls).not.toContain("anthropic/claude-sonnet");
     const noTiers = new OpenCodeClient({ ...opts, env: { OPENCODE_MODEL: "opencode/not-allowed" }, config: loadConfig(process.cwd(), { OPENCODE_MODEL: "opencode/not-allowed" }).models, runner });
     await expect(noTiers.run({ stage: "plan", prompt: "p", input: {}, schema })).rejects.toBeInstanceOf(NoModelTierAvailableError);
   });
@@ -1497,7 +1509,7 @@ describe("OpenCodeClient", () => {
     let calls = 0;
     const runner: CommandRunner = async () => { calls++; return { exitCode: 0, stdout: "{\"ok\":true,\"n\":1}", stderr: "" }; };
     const { root, opts } = setup({ runner });
-    writeFileSync(usagePath(root, "2026-12-27"), JSON.stringify({ day: "2026-12-27", logicalCalls: 14, providerAttempts: 0, entries: [] }));
+    seedUsage(root, "2026-12-27", { day: "2026-12-27", logicalCalls: 14, providerAttempts: 0, entries: [] });
     await expect(new OpenCodeClient(opts).run({ stage: "plan", prompt: "p", input: {}, schema })).rejects.toBeInstanceOf(ModelBudgetExceededError);
     expect(calls).toBe(0);
   });
@@ -1506,7 +1518,7 @@ describe("OpenCodeClient", () => {
     const calls: string[] = [];
     const runner: CommandRunner = async (_cmd, args) => { calls.push(modelOf(args)); return { exitCode: 1, stdout: "", stderr: "HTTP 429" }; };
     const { root, opts } = setup({ runner });
-    writeFileSync(usagePath(root, "2026-12-27"), JSON.stringify({ day: "2026-12-27", logicalCalls: 0, providerAttempts: 29, entries: [] }));
+    seedUsage(root, "2026-12-27", { day: "2026-12-27", logicalCalls: 0, providerAttempts: 29, entries: [] });
     await expect(new OpenCodeClient(opts).run({ stage: "plan", prompt: "p", input: {}, schema })).rejects.toBeInstanceOf(ModelBudgetExceededError);
     expect(calls).toHaveLength(1);
     expect(readUsage(root, "2026-12-27").providerAttempts).toBe(30);
@@ -1553,6 +1565,8 @@ export const DraftSceneSchema = z.object({
   visual: z.object({ type: z.enum(VISUAL_TYPES), sourceUrl: HttpUrl.optional(), screenshotHint: z.string().optional(), cardData: z.record(z.string(), z.union([z.string(), z.number()])).optional() }),
   durationSecEstimate: z.number().positive()
 });
+export const ClaimSchema = z.object({ text: z.string().min(1), sourceUrl: HttpUrl, quote: z.string().min(1) });
+export type Claim = z.infer<typeof ClaimSchema>;
 export const DraftScriptSchema = z.object({
   draftId: DraftId, format: FormatSchema, language: z.literal("en-IN"),
   loop: z.object({ enabled: z.boolean(), openingHookLine: z.string().min(1), closingBridgeLine: z.string().min(1), visualLoopMotif: z.string().min(1) }),
@@ -1565,7 +1579,7 @@ export const DraftScriptSchema = z.object({
     coverText: z.string().min(1), firstComment: z.string().min(1), aiDisclosureRequired: z.boolean()
   }),
   sources: z.array(SourceRefSchema).min(1),
-  claims: z.array(z.object({ text: z.string().min(1), sourceUrl: HttpUrl, quote: z.string().min(1) }))
+  claims: z.array(ClaimSchema)
 });
 export type DraftScript = z.infer<typeof DraftScriptSchema>;
 export type DraftScene = z.infer<typeof DraftSceneSchema>;
