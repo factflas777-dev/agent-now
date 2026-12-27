@@ -8994,7 +8994,7 @@ describe("runReconcile", () => {
   it("leaves a fresh publishing draft alone and fails a stale interrupted publish so retry_platform can run", async () => {
     const rootDir = root();
     seed(rootDir, {
-      status: "publishing", updatedAt: "2026-12-27T03:50:00.000Z", platforms: { instagram: {}, youtube: {} },
+      status: "publishing", updatedAt: "2026-12-27T03:50:00.000Z", platforms: { instagram: { status: "not_attempted", postId: null, url: null, error: null, attempts: 0 }, youtube: { status: "not_attempted", postId: null, url: null, error: null, attempts: 0 } },
       history: [{ at: "2026-12-27T03:50:00.000Z", actor: "approval", from: "publishing", to: "publishing", note: "seed" }]
     });
     const { client, calls } = fakeClient({});
