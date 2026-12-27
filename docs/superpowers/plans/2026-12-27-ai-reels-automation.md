@@ -291,7 +291,6 @@ export const ModelsSchema = z.object({
   })
 });
 
-const TierEnum = z.enum(["opencode", "openrouter", "google"]);
 export const PipelineConfigSchema = z.object({
   editorial: z.object({
     candidateWindowHours: z.number().int().positive(), extendedWindowHours: z.number().int().positive(), minClustersForNormalWindow: z.number().int().positive(), maxDraftsPerDay: z.number().int().min(1).max(2), maxScreenshotsPerDraft: z.number().int().positive(), maxRevisionsPerDraft: z.number().int().min(0).max(3),
