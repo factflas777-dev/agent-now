@@ -728,8 +728,8 @@ it("collects sources, isolates failures, writes snapshots and clusters", async (
     { id: "s2", name: "S2", url: "https://example.com/2", adapter: "rss" as const, category: "community" as const, weight: 0.6, contextOnly: false, enabled: true, official: false },
     { id: "bad", name: "Bad", url: "https://bad.example/rss", adapter: "rss" as const, category: "community" as const, weight: 0.5, contextOnly: false, enabled: true, official: false }
   ];
-  const xml = (title: string) => `<rss><channel><item><title>${title}</title><link>https://example.com/post</link><description>Body</description><pubDate>Sun, 27 Dec 2026 03:00:00 GMT</pubDate></item></channel></rss>`;
-  const ctx = { getText: async (u: string) => { if (u.includes("bad")) throw new Error("boom"); return xml("DeepSeek-V4 launch"); }, getJson: async () => { throw new Error("unused"); }, renderPage: async () => ({ finalUrl: "", html: "" }) };
+  const xml = (title: string, link: string) => `<rss><channel><item><title>${title}</title><link>${link}</link><description>Body</description><pubDate>Sun, 27 Dec 2026 03:00:00 GMT</pubDate></item></channel></rss>`;
+  const ctx = { getText: async (u: string) => { if (u.includes("bad")) throw new Error("boom"); return xml("DeepSeek-V4 launch", u.endsWith("/2") ? "https://example.com/post-2" : "https://example.com/post"); }, getJson: async () => { throw new Error("unused"); }, renderPage: async () => ({ finalUrl: "", html: "" }) };
   const result = await collectAll({ sources, workDir, ctx, now: new Date("2026-12-27T04:00:00Z") });
   expect(result.candidates).toHaveLength(2);
   expect(new Set(result.candidates.map((x) => x.clusterId)).size).toBe(1);
@@ -763,7 +763,7 @@ export function daysBetween(fromDay: string, toDay: string): number {
 }
 ```
 
-`args.ts`: `parseArgs` treats `--flag=value` and `--flag value` as strings, bare `--flag` as `true`, everything else positional. `files.ts`: `ensureDir`; `writeJsonAtomic` writes `${path}.tmp` then `renameSync`; `readJson<T>(path)` returns `JSON.parse(readFileSync(path,"utf8")) as T`.
+`args.ts`: `parseArgs` treats `--flag=value` and `--flag value` as strings, bare `--flag` as `true`, everything else positional. `files.ts`: `ensureDir`; `writeJsonAtomic` ensures the parent directory, writes `${path}.tmp` then `renameSync`; `readJson<T>(path)` returns `JSON.parse(readFileSync(path,"utf8")) as T`.
 
 ```ts
 // pipeline/src/state/runReport.ts
@@ -885,9 +885,18 @@ export function canonicalizeUrl(raw: string): string {
   return u.toString();
 }
 
+function stripControlChars(value: string): string {
+  let out = "";
+  for (const ch of value) {
+    const code = ch.charCodeAt(0);
+    out += (code <= 8 || code === 11 || code === 12 || (code >= 14 && code <= 31)) ? " " : ch;
+  }
+  return out;
+}
+
 export function sanitizeText(input: string, maxLen: number): string {
   const text = input.includes("<") ? cheerio.load(input).text() : input;
-  return text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, " ").replace(/\s+/g, " ").trim().slice(0, maxLen);
+  return stripControlChars(text).replace(/\s+/g, " ").trim().slice(0, maxLen);
 }
 
 export function normalizeTitle(title: string): string {
@@ -950,7 +959,7 @@ export function jaccard(a: Set<string>, b: Set<string>): number {
 }
 export function clusterCandidates(input: Candidate[]): { candidates: Candidate[]; clusters: ClusterSummary[] } {
   const candidates = structuredClone(input).sort((a, b) => b.scoreSignals.sourceWeight - a.scoreSignals.sourceWeight || a.id.localeCompare(b.id));
-  const clusters: Array<{ id: string; members: Candidate[]; keys: Set<string>; grams: Set<string[]>; }> = [];
+  const clusters: Array<{ id: string; members: Candidate[]; keys: Set<string>; grams: Array<Set<string>>; }> = [];
   for (const c of candidates) {
     const keys = c.entities.filter((e) => !e.startsWith("company:"));
     const grams = titleTrigrams(c.title);
@@ -1025,7 +1034,7 @@ Run: `npx vitest run pipeline/test/sources pipeline/test/util && npm run typeche
 - [ ] **Step 7: Commit**
 
 ```bash
-git add pipeline/src/util pipeline/src/sources pipeline/src/cli.ts pipeline/src/commands/collect.ts pipeline/test/util pipeline/test/sources
+git add pipeline/src/util pipeline/src/sources pipeline/src/cli.ts pipeline/src/commands/collect.ts pipeline/test/util pipeline/test/sources pipeline/test/state
 git commit -m "feat: normalize, cluster and collect news candidates"
 ```
 
