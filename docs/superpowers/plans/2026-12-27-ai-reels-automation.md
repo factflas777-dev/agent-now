@@ -1034,7 +1034,7 @@ Run: `npx vitest run pipeline/test/sources pipeline/test/util && npm run typeche
 - [ ] **Step 7: Commit**
 
 ```bash
-git add pipeline/src/util pipeline/src/sources pipeline/src/cli.ts pipeline/src/commands/collect.ts pipeline/test/util pipeline/test/sources pipeline/test/state
+git add pipeline/src/util pipeline/src/state pipeline/src/sources pipeline/src/cli.ts pipeline/src/commands/collect.ts pipeline/test/util pipeline/test/sources pipeline/test/state
 git commit -m "feat: normalize, cluster and collect news candidates"
 ```
 
