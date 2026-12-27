@@ -1,0 +1,15 @@
+tierOrder: [opencode, openrouter, google]
+dailyLogicalCallCap: 14
+dailyProviderAttemptCap: 30
+perCallTimeoutSec: 180
+maxAttemptsPerTier: 2
+tiers:
+  opencode:
+    model: opencode/deepseek-v4.1-flash-free
+    allowlist: [opencode/deepseek-v4.1-flash-free, opencode/big-pickle]
+  openrouter:
+    model: ""
+    requireFreeSuffix: true
+  google:
+    model: google/gemini-3.5-flash
+    allowlist: [google/gemini-3.5-flash]

@@ -1,0 +1,7 @@
+timezone: Asia/Kolkata
+researchTime: "06:30"
+autoSlotTime: "08:30"
+reminderTime: "20:00"
+reconcileMorningTime: "09:15"
+autoSlotBufferMinutes: 10
+draftTtlHours: 36

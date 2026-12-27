@@ -1,0 +1,18 @@
+editorial:
+  candidateWindowHours: 24
+  extendedWindowHours: 48
+  minClustersForNormalWindow: 5
+  maxDraftsPerDay: 2
+  maxScreenshotsPerDraft: 4
+  maxRevisionsPerDraft: 3
+  officialDomains: [openai.com, anthropic.com, deepmind.google, blog.google, developers.googleblog.com, ai.meta.com, x.ai, nvidia.com, developer.nvidia.com, blogs.nvidia.com, huggingface.co, arxiv.org]
+  officialGitHubOwners: [deepseek-ai, QwenLM, MoonshotAI, meta-llama, mistralai, ggml-org, ollama, vllm-project, sgl-project, anthropics, anomalyco, openclaw, All-Hands-AI]
+  officialHuggingFaceOrgs: [deepseek-ai, moonshotai, Qwen, zai-org, allenai, LiquidAI, ibm-granite]
+voice: { provider: kokoro, voice: am_michael, speed: 1.05, loudnessLufs: -14, truePeakDbtp: -1, segmentGapMs: 120, sampleRateHz: 24000 }
+render: { width: 1080, height: 1920, fps: 30, crf: 18, preset: medium, audioBitrate: "192k", maxFinalSizeMb: 80, previewWidth: 720, previewHeight: 1280, previewCrf: 28, previewAudioBitrate: "128k", maxPreviewSizeMb: 15, renderConcurrency: 2 }
+loop: { maxPHashDistance: 6, maxBoundaryRmsDeltaDb: 3, maxTrailingSilenceMs: 50 }
+qa: { durationToleranceSec: 2, captionSyncToleranceSec: 0.25, minMeanVolumeDb: -35 }
+formats:
+  single_explainer: { minSec: 35, maxSec: 55, minWords: 100, maxWords: 145 }
+  roundup: { minSec: 55, maxSec: 75, minWords: 155, maxWords: 190 }
+  tool_spotlight: { minSec: 30, maxSec: 45, minWords: 85, maxWords: 115 }

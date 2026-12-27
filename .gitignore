@@ -1,0 +1,10 @@
+node_modules/
+dist/
+work/
+coverage/
+.env
+.env.*
+!.env.example
+remotion/out/
+remotion/public/work/
+*.log
