@@ -1,0 +1,37 @@
+name: Checks
+
+on:
+  push:
+    paths-ignore:
+      - "state/**"
+      - "content/**"
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run fonts
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Remotion 5-second smoke render
+        run: npm run render:smoke

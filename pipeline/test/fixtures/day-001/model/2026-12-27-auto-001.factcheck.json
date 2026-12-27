@@ -1,0 +1,15 @@
+{
+  "draftId": "2026-12-27-auto-001",
+  "verdict": "pass",
+  "claimChecks": [
+    { "claim": "DeepSeek-V4 is released under open weights.", "supported": true, "evidenceQuote": "DeepSeek-V4 is released under open weights.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "severity": "critical" },
+    { "claim": "The family is available in three sizes: Compact, Pro, and Flagship.", "supported": true, "evidenceQuote": "The family is available in three sizes: Compact, Pro, and Flagship.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "severity": "critical" },
+    { "claim": "Weights, code, and documentation are available today on GitHub, and every version can be downloaded and run locally.", "supported": true, "evidenceQuote": "Weights, code, and documentation are available today on GitHub.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "severity": "critical" },
+    { "claim": "Teams can inspect the architecture and fine-tune it with their own data today.", "supported": true, "evidenceQuote": "Teams can inspect the architecture and fine-tune it with their own data today.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "severity": "critical" },
+    { "claim": "DeepSeek-V4 supports a context window of 128 thousand tokens.", "supported": true, "evidenceQuote": "DeepSeek-V4 supports a context window of 128 thousand tokens.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "severity": "critical" },
+    { "claim": "Long research papers and entire codebases fit inside one prompt.", "supported": true, "evidenceQuote": "Long research papers and entire codebases fit inside one prompt.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "severity": "minor" },
+    { "claim": "Small teams can test frontier style tools on ordinary hardware without a sales call.", "supported": true, "evidenceQuote": "Small teams can test frontier style tools on ordinary hardware without a sales call.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "severity": "minor" }
+  ],
+  "unsupportedClaims": [],
+  "revisionInstructions": []
+}

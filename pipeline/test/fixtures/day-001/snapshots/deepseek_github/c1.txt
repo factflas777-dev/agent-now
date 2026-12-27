@@ -1,0 +1,11 @@
+Title: DeepSeek-V4: open weights in three sizes
+URL: https://github.com/deepseek-ai/DeepSeek-V4
+
+DeepSeek-V4 is released under open weights.
+The family is available in three sizes: Compact, Pro, and Flagship.
+Weights, code, and documentation are available today on GitHub.
+Developers can download every version and run it locally.
+Teams can inspect the architecture and fine-tune it with their own data today.
+DeepSeek-V4 supports a context window of 128 thousand tokens.
+Long research papers and entire codebases fit inside one prompt.
+Small teams can test frontier style tools on ordinary hardware without a sales call.

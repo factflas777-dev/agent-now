@@ -1,0 +1,5 @@
+Title: Ollama v0.14: faster runtime for local vision models
+URL: https://github.com/ollama/ollama/releases/tag/v0.14.0
+
+Ollama shipped a faster runtime for local vision models.
+Screenshots and scanned documents run locally without sending data out.

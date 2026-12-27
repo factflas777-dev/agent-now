@@ -1,0 +1,44 @@
+{
+  "day": "2026-12-27",
+  "dataQuality": "normal",
+  "drafts": [
+    {
+      "draftId": "2026-12-27-auto-001",
+      "slot": "auto",
+      "format": "single_explainer",
+      "title": "DeepSeek-V4 open weights in three sizes",
+      "category": "open_weight",
+      "storyIds": ["c1"],
+      "primarySourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4",
+      "sources": [
+        { "title": "DeepSeek-V4 on GitHub", "url": "https://github.com/deepseek-ai/DeepSeek-V4", "role": "primary" },
+        { "title": "Hacker News discussion", "url": "https://news.ycombinator.com/item?id=46000001", "role": "corroborating" }
+      ],
+      "angle": "DeepSeek released open weights in three sizes with a 128 thousand token context window.",
+      "whyToday": "Official GitHub release published today with weights, code and documentation.",
+      "autoEligible": true,
+      "autoBlockReasons": [],
+      "confidence": "high"
+    },
+    {
+      "draftId": "2026-12-27-approval-001",
+      "slot": "approval",
+      "format": "roundup",
+      "title": "Mistral Small 4, Hugging Face one-click evals and Ollama local vision",
+      "category": "open_weight",
+      "storyIds": ["c3", "c4", "c5"],
+      "primarySourceUrl": "https://github.com/mistralai/mistral-small-4",
+      "sources": [
+        { "title": "Mistral Small 4 on GitHub", "url": "https://github.com/mistralai/mistral-small-4", "role": "primary" },
+        { "title": "Hugging Face blog: one-click evaluations", "url": "https://huggingface.co/blog/one-click-evals", "role": "corroborating" },
+        { "title": "Ollama v0.14 release", "url": "https://github.com/ollama/ollama/releases/tag/v0.14.0", "role": "corroborating" }
+      ],
+      "angle": "Three practical AI releases that run locally or make open models easier to evaluate.",
+      "whyToday": "Official releases landed within the last day: a coding model, an evaluation feature and a faster local vision runtime.",
+      "autoEligible": false,
+      "autoBlockReasons": ["roundup_format_not_auto_eligible", "multiple_stories"],
+      "confidence": "medium"
+    }
+  ],
+  "skippedNotes": "Both planned stories cleared fact-check; the roundup stays in the approval slot because it combines three stories."
+}

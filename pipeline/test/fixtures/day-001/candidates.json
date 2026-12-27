@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-12-27T01:00:00.000Z",
+  "candidates": [
+    {
+      "id": "c1", "sourceId": "deepseek_github", "category": "open_weight",
+      "title": "DeepSeek-V4: open weights in three sizes",
+      "url": "https://github.com/deepseek-ai/DeepSeek-V4", "canonicalUrl": "https://github.com/deepseek-ai/DeepSeek-V4",
+      "publishedAt": "2026-12-27T00:30:00.000Z", "author": "DeepSeek",
+      "excerpt": "DeepSeek-V4 is released under open weights in three sizes, with weights, code and documentation on GitHub and a 128 thousand token context window.",
+      "fullTextPath": "snapshots/deepseek_github/c1.txt", "clusterId": "c1", "clusterSources": ["deepseek_github", "hn_top"],
+      "entities": ["company:deepseek", "gh:deepseek-ai/deepseek-v4", "model:deepseek-v4"], "company": "deepseek", "contextOnly": false,
+      "scoreSignals": { "sourceWeight": 1, "clusterSize": 2, "recencyHours": 1, "officialPrimary": true }
+    },
+    {
+      "id": "c2", "sourceId": "hn_top", "category": "community",
+      "title": "DeepSeek V4 open weights discussion",
+      "url": "https://news.ycombinator.com/item?id=46000001", "canonicalUrl": "https://news.ycombinator.com/item?id=46000001",
+      "publishedAt": "2026-12-27T00:55:00.000Z", "author": null,
+      "excerpt": "Hacker News thread on the DeepSeek-V4 open weights release.",
+      "fullTextPath": "snapshots/hn_top/c2.txt", "clusterId": "c1", "clusterSources": ["deepseek_github", "hn_top"],
+      "entities": ["company:deepseek", "gh:deepseek-ai/deepseek-v4", "model:deepseek-v4"], "company": "deepseek", "contextOnly": false,
+      "scoreSignals": { "sourceWeight": 0.6, "clusterSize": 2, "recencyHours": 0.1, "officialPrimary": false }
+    },
+    {
+      "id": "c3", "sourceId": "mistral_github", "category": "open_weight",
+      "title": "Mistral Small 4: compact coding model under Apache 2.0",
+      "url": "https://github.com/mistralai/mistral-small-4", "canonicalUrl": "https://github.com/mistralai/mistral-small-4",
+      "publishedAt": "2026-12-27T01:10:00.000Z", "author": "Mistral AI",
+      "excerpt": "Mistral Small 4 is a compact coding model released under the Apache 2.0 license and runs on ordinary developer laptops.",
+      "fullTextPath": "snapshots/mistral_github/c3.txt", "clusterId": "c3", "clusterSources": ["mistral_github"],
+      "entities": ["company:mistral", "gh:mistralai/mistral-small-4", "model:mistral-small-4"], "company": "mistral", "contextOnly": false,
+      "scoreSignals": { "sourceWeight": 1, "clusterSize": 1, "recencyHours": 0.8, "officialPrimary": true }
+    },
+    {
+      "id": "c4", "sourceId": "huggingface_blog", "category": "platform",
+      "title": "One-click evaluations for open models on Hugging Face",
+      "url": "https://huggingface.co/blog/one-click-evals", "canonicalUrl": "https://huggingface.co/blog/one-click-evals",
+      "publishedAt": "2026-12-27T01:20:00.000Z", "author": "Hugging Face",
+      "excerpt": "Hugging Face added one-click evaluations for open models, with benchmark results published beside model cards.",
+      "fullTextPath": "snapshots/huggingface_blog/c4.txt", "clusterId": "c4", "clusterSources": ["huggingface_blog"],
+      "entities": [], "company": null, "contextOnly": false,
+      "scoreSignals": { "sourceWeight": 1, "clusterSize": 1, "recencyHours": 0.7, "officialPrimary": true }
+    },
+    {
+      "id": "c5", "sourceId": "ollama_releases", "category": "inference_engines",
+      "title": "Ollama v0.14: faster runtime for local vision models",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.14.0", "canonicalUrl": "https://github.com/ollama/ollama/releases/tag/v0.14.0",
+      "publishedAt": "2026-12-27T01:40:00.000Z", "author": "Ollama",
+      "excerpt": "Ollama shipped a faster runtime for local vision models, so screenshots and scanned documents run without sending data out.",
+      "fullTextPath": "snapshots/ollama_releases/c5.txt", "clusterId": "c5", "clusterSources": ["ollama_releases"],
+      "entities": ["gh:ollama/ollama"], "company": null, "contextOnly": false,
+      "scoreSignals": { "sourceWeight": 1, "clusterSize": 1, "recencyHours": 0.3, "officialPrimary": true }
+    }
+  ],
+  "clusters": [
+    { "clusterId": "c1", "candidateIds": ["c1", "c2"], "sourceIds": ["deepseek_github", "hn_top"], "title": "DeepSeek-V4: open weights in three sizes", "entities": ["gh:deepseek-ai/deepseek-v4", "model:deepseek-v4"], "score": 1.35 },
+    { "clusterId": "c3", "candidateIds": ["c3"], "sourceIds": ["mistral_github"], "title": "Mistral Small 4: compact coding model under Apache 2.0", "entities": ["gh:mistralai/mistral-small-4", "model:mistral-small-4"], "score": 1 },
+    { "clusterId": "c4", "candidateIds": ["c4"], "sourceIds": ["huggingface_blog"], "title": "One-click evaluations for open models on Hugging Face", "entities": [], "score": 1 },
+    { "clusterId": "c5", "candidateIds": ["c5"], "sourceIds": ["ollama_releases"], "title": "Ollama v0.14: faster runtime for local vision models", "entities": ["gh:ollama/ollama"], "score": 1 }
+  ],
+  "sourceRuns": [
+    { "sourceId": "deepseek_github", "ok": true, "items": 1 },
+    { "sourceId": "hn_top", "ok": true, "items": 1 },
+    { "sourceId": "mistral_github", "ok": true, "items": 1 },
+    { "sourceId": "huggingface_blog", "ok": true, "items": 1 },
+    { "sourceId": "ollama_releases", "ok": true, "items": 1 }
+  ]
+}

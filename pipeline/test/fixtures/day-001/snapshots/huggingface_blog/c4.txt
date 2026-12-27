@@ -1,0 +1,6 @@
+Title: One-click evaluations for open models
+URL: https://huggingface.co/blog/one-click-evals
+
+Hugging Face added one-click evaluations for open models.
+Creators can publish benchmark results right beside model cards.
+Buyers can compare claims before deploying a model.

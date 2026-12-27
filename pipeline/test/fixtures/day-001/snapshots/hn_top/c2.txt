@@ -1,0 +1,5 @@
+Title: DeepSeek V4 open weights discussion
+URL: https://news.ycombinator.com/item?id=46000001
+
+Hacker News thread on the DeepSeek-V4 open weights release.
+Commenters highlight the three model sizes and the 128 thousand token context window.

@@ -1,0 +1,6 @@
+Title: Mistral Small 4: compact coding model under Apache 2.0
+URL: https://github.com/mistralai/mistral-small-4
+
+Mistral Small 4 is a compact coding model released under the Apache 2.0 license.
+It handles refactors, tests, and pull request reviews from one prompt.
+The model runs on ordinary developer laptops.

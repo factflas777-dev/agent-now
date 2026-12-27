@@ -1,0 +1,138 @@
+{
+  "draftId": "2026-12-27-approval-001",
+  "format": "roundup",
+  "language": "en-IN",
+  "loop": {
+    "enabled": true,
+    "openingHookLine": "Three fresh AI releases today that you can actually use yourself.",
+    "closingBridgeLine": "Follow for daily AI updates before the next big release lands.",
+    "visualLoopMotif": "amber story cards cycling over a dark grid"
+  },
+  "targetDurationSec": 69,
+  "scenes": [
+    {
+      "id": "s1", "kind": "hook",
+      "narration": "Three fresh AI releases today that you can actually use yourself.",
+      "onScreenText": "Three AI releases today",
+      "captionLines": ["Three fresh AI releases today that you can actually use yourself."],
+      "visual": { "type": "placeholder_presenter" },
+      "durationSecEstimate": 4
+    },
+    {
+      "id": "s2", "kind": "presenter",
+      "narration": "First up, Mistral released Small four, a compact coding model. It ships under the Apache 2.0 license today.",
+      "onScreenText": "Mistral Small four",
+      "captionLines": [
+        "First up, Mistral released Small four, a compact coding model.",
+        "It ships under the Apache 2.0 license today."
+      ],
+      "visual": { "type": "placeholder_presenter" },
+      "durationSecEstimate": 7
+    },
+    {
+      "id": "s3", "kind": "screenshot",
+      "narration": "The model handles refactors, tests, and pull request reviews. All of that from one prompt, running on ordinary developer laptops.",
+      "onScreenText": "Mistral repo",
+      "captionLines": [
+        "The model handles refactors, tests, and pull request reviews.",
+        "All of that from one prompt, running on ordinary developer laptops."
+      ],
+      "visual": {
+        "type": "source_screenshot",
+        "sourceUrl": "https://github.com/mistralai/mistral-small-4",
+        "screenshotHint": "GitHub repository page for Mistral Small 4 showing the Apache 2.0 license"
+      },
+      "durationSecEstimate": 8
+    },
+    {
+      "id": "s4", "kind": "presenter",
+      "narration": "Next up, Hugging Face added one click evaluations for open models. Creators can now publish their evaluation results right beside model cards. Buyers can compare the claims before deploying a model.",
+      "onScreenText": "Hugging Face evals",
+      "captionLines": [
+        "Next up, Hugging Face added one click evaluations for open models.",
+        "Creators can now publish their evaluation results right beside model cards.",
+        "Buyers can compare the claims before deploying a model."
+      ],
+      "visual": { "type": "placeholder_presenter" },
+      "durationSecEstimate": 12
+    },
+    {
+      "id": "s5", "kind": "screenshot",
+      "narration": "That makes model claims easier to check before teams commit. So buyers can see the numbers before they deploy anything.",
+      "onScreenText": "Evals beside cards",
+      "captionLines": [
+        "That makes model claims easier to check before teams commit.",
+        "So buyers can see the numbers before they deploy anything."
+      ],
+      "visual": {
+        "type": "source_screenshot",
+        "sourceUrl": "https://huggingface.co/blog/one-click-evals",
+        "screenshotHint": "Hugging Face blog post about one-click evaluations for open models"
+      },
+      "durationSecEstimate": 8
+    },
+    {
+      "id": "s6", "kind": "presenter",
+      "narration": "Finally, Ollama shipped a faster runtime for local vision models. Screenshots and scanned documents now run directly on your own machine.",
+      "onScreenText": "Ollama local vision",
+      "captionLines": [
+        "Finally, Ollama shipped a faster runtime for local vision models.",
+        "Screenshots and scanned documents now run directly on your own machine."
+      ],
+      "visual": { "type": "placeholder_presenter" },
+      "durationSecEstimate": 8
+    },
+    {
+      "id": "s7", "kind": "compare_card",
+      "narration": "Your files stay local and nothing gets sent out to the cloud. That is a big deal for private notes and internal company documents. Three releases, one clear trend: AI keeps moving onto your own devices.",
+      "onScreenText": "One clear trend",
+      "captionLines": [
+        "Your files stay local and nothing gets sent out to the cloud.",
+        "That is a big deal for private notes and internal company documents.",
+        "Three releases, one clear trend: AI keeps moving onto your own devices."
+      ],
+      "visual": {
+        "type": "card",
+        "cardData": {
+          "Mistral Small 4": "Coding on laptops",
+          "Hugging Face evals": "Results beside cards",
+          "Ollama vision": "Faster and local"
+        }
+      },
+      "durationSecEstimate": 14
+    },
+    {
+      "id": "s8", "kind": "cta",
+      "narration": "Follow for daily AI updates before the next big release lands.",
+      "onScreenText": "Follow for daily AI updates",
+      "captionLines": ["Follow for daily AI updates before the next big release lands."],
+      "visual": { "type": "placeholder_presenter" },
+      "durationSecEstimate": 4
+    }
+  ],
+  "metadata": {
+    "youtubeTitle": "Mistral Small 4, Hugging Face evals and faster Ollama vision",
+    "youtubeDescription": "Three practical AI releases from today: Mistral Small 4, a compact coding model under Apache 2.0; Hugging Face one-click evaluations for open models; and a faster Ollama runtime for local vision models.\n\nSources:\n- Mistral Small 4 on GitHub: https://github.com/mistralai/mistral-small-4\n- Hugging Face one-click evaluations: https://huggingface.co/blog/one-click-evals\n- Ollama v0.14 release: https://github.com/ollama/ollama/releases/tag/v0.14.0\n\nNarrated with an AI voice. Sources shown in the video.",
+    "youtubeTags": ["AI news", "Mistral Small 4", "Hugging Face", "Ollama", "open source AI", "local AI", "AI tools"],
+    "instagramCaption": "Three fresh AI releases you can actually use today: Mistral Small 4, Hugging Face one-click evals and a faster Ollama vision runtime. #AI #OpenSourceAI #Mistral #Ollama\n\nNarrated with an AI voice. Sources shown in the video.",
+    "hashtags": ["#AI", "#OpenSourceAI", "#Mistral", "#Ollama"],
+    "coverText": "Three AI releases you can use today",
+    "firstComment": "Which of these three would you try first?",
+    "aiDisclosureRequired": true
+  },
+  "sources": [
+    { "title": "Mistral Small 4 on GitHub", "url": "https://github.com/mistralai/mistral-small-4" },
+    { "title": "Hugging Face: one-click evaluations", "url": "https://huggingface.co/blog/one-click-evals" },
+    { "title": "Ollama v0.14 release", "url": "https://github.com/ollama/ollama/releases/tag/v0.14.0" }
+  ],
+  "claims": [
+    { "text": "Mistral Small 4 is a compact coding model released under the Apache 2.0 license.", "sourceUrl": "https://github.com/mistralai/mistral-small-4", "quote": "Mistral Small 4 is a compact coding model released under the Apache 2.0 license." },
+    { "text": "It handles refactors, tests, and pull request reviews from one prompt.", "sourceUrl": "https://github.com/mistralai/mistral-small-4", "quote": "It handles refactors, tests, and pull request reviews from one prompt." },
+    { "text": "The model runs on ordinary developer laptops.", "sourceUrl": "https://github.com/mistralai/mistral-small-4", "quote": "The model runs on ordinary developer laptops." },
+    { "text": "Hugging Face added one-click evaluations for open models.", "sourceUrl": "https://huggingface.co/blog/one-click-evals", "quote": "Hugging Face added one-click evaluations for open models." },
+    { "text": "Creators can publish benchmark results right beside model cards.", "sourceUrl": "https://huggingface.co/blog/one-click-evals", "quote": "Creators can publish benchmark results right beside model cards." },
+    { "text": "Buyers can compare claims before deploying a model.", "sourceUrl": "https://huggingface.co/blog/one-click-evals", "quote": "Buyers can compare claims before deploying a model." },
+    { "text": "Ollama shipped a faster runtime for local vision models.", "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.14.0", "quote": "Ollama shipped a faster runtime for local vision models." },
+    { "text": "Screenshots and scanned documents run locally without sending data out.", "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.14.0", "quote": "Screenshots and scanned documents run locally without sending data out." }
+  ]
+}

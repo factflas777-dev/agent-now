@@ -1,0 +1,16 @@
+{
+  "draftId": "2026-12-27-approval-001",
+  "verdict": "pass",
+  "claimChecks": [
+    { "claim": "Mistral Small 4 is a compact coding model released under the Apache 2.0 license.", "supported": true, "evidenceQuote": "Mistral Small 4 is a compact coding model released under the Apache 2.0 license.", "sourceUrl": "https://github.com/mistralai/mistral-small-4", "severity": "critical" },
+    { "claim": "It handles refactors, tests, and pull request reviews from one prompt.", "supported": true, "evidenceQuote": "It handles refactors, tests, and pull request reviews from one prompt.", "sourceUrl": "https://github.com/mistralai/mistral-small-4", "severity": "critical" },
+    { "claim": "The model runs on ordinary developer laptops.", "supported": true, "evidenceQuote": "The model runs on ordinary developer laptops.", "sourceUrl": "https://github.com/mistralai/mistral-small-4", "severity": "critical" },
+    { "claim": "Hugging Face added one-click evaluations for open models.", "supported": true, "evidenceQuote": "Hugging Face added one-click evaluations for open models.", "sourceUrl": "https://huggingface.co/blog/one-click-evals", "severity": "critical" },
+    { "claim": "Creators can publish benchmark results right beside model cards.", "supported": true, "evidenceQuote": "Creators can publish benchmark results right beside model cards.", "sourceUrl": "https://huggingface.co/blog/one-click-evals", "severity": "minor" },
+    { "claim": "Buyers can compare claims before deploying a model.", "supported": true, "evidenceQuote": "Buyers can compare claims before deploying a model.", "sourceUrl": "https://huggingface.co/blog/one-click-evals", "severity": "minor" },
+    { "claim": "Ollama shipped a faster runtime for local vision models.", "supported": true, "evidenceQuote": "Ollama shipped a faster runtime for local vision models.", "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.14.0", "severity": "critical" },
+    { "claim": "Screenshots and scanned documents run locally without sending data out.", "supported": true, "evidenceQuote": "Screenshots and scanned documents run locally without sending data out.", "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.14.0", "severity": "critical" }
+  ],
+  "unsupportedClaims": [],
+  "revisionInstructions": []
+}

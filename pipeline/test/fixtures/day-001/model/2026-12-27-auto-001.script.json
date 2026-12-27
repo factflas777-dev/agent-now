@@ -1,0 +1,108 @@
+{
+  "draftId": "2026-12-27-auto-001",
+  "format": "single_explainer",
+  "language": "en-IN",
+  "loop": {
+    "enabled": true,
+    "openingHookLine": "DeepSeek just released its V4 model with open weights today.",
+    "closingBridgeLine": "Follow for daily AI updates before the next big model drop.",
+    "visualLoopMotif": "presenter tile with cyan pulse on a dark grid"
+  },
+  "targetDurationSec": 47,
+  "scenes": [
+    {
+      "id": "s1", "kind": "hook",
+      "narration": "DeepSeek just released its V4 model with open weights today.",
+      "onScreenText": "DeepSeek V4 is open",
+      "captionLines": ["DeepSeek just released its V4 model with open weights today."],
+      "visual": { "type": "placeholder_presenter" },
+      "durationSecEstimate": 4
+    },
+    {
+      "id": "s2", "kind": "presenter",
+      "narration": "The new model family comes in three distinct sizes. Compact, Pro, and Flagship are all available right now on GitHub.",
+      "onScreenText": "Three model sizes",
+      "captionLines": [
+        "The new model family comes in three distinct sizes.",
+        "Compact, Pro, and Flagship are all available right now on GitHub."
+      ],
+      "visual": { "type": "placeholder_presenter" },
+      "durationSecEstimate": 8
+    },
+    {
+      "id": "s3", "kind": "screenshot",
+      "narration": "Every single version ships with weights, code, and full documentation. You can download it and run it yourself locally today.",
+      "onScreenText": "Open weights on GitHub",
+      "captionLines": [
+        "Every single version ships with weights, code, and full documentation.",
+        "You can download it and run it yourself locally today."
+      ],
+      "visual": {
+        "type": "source_screenshot",
+        "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4",
+        "screenshotHint": "Repository page for DeepSeek-V4 showing the three model sizes"
+      },
+      "durationSecEstimate": 8
+    },
+    {
+      "id": "s4", "kind": "stat_card",
+      "narration": "It also supports a context window of 128 thousand tokens. Long research papers and entire codebases easily fit inside one prompt.",
+      "onScreenText": "128k token context window",
+      "captionLines": [
+        "It also supports a context window of 128 thousand tokens.",
+        "Long research papers and entire codebases easily fit inside one prompt."
+      ],
+      "visual": {
+        "type": "card",
+        "cardData": { "Context window": "128k tokens", "Model sizes": "3", "Weights": "Open" }
+      },
+      "durationSecEstimate": 8
+    },
+    {
+      "id": "s5", "kind": "presenter",
+      "narration": "Small teams can test frontier style tools on ordinary hardware. They can inspect it and fine tune it with their own data.",
+      "onScreenText": "Why it matters",
+      "captionLines": [
+        "Small teams can test frontier style tools on ordinary hardware.",
+        "They can inspect it and fine tune it with their own data."
+      ],
+      "visual": { "type": "placeholder_presenter" },
+      "durationSecEstimate": 9
+    },
+    {
+      "id": "s6", "kind": "cta",
+      "narration": "Open weights like these keep pushing the entire industry forward fast. Follow for daily AI updates before the next big model drop.",
+      "onScreenText": "Follow for daily AI updates",
+      "captionLines": [
+        "Open weights like these keep pushing the entire industry forward fast.",
+        "Follow for daily AI updates before the next big model drop."
+      ],
+      "visual": { "type": "placeholder_presenter" },
+      "durationSecEstimate": 9
+    }
+  ],
+  "metadata": {
+    "youtubeTitle": "DeepSeek V4 goes open: three sizes, 128k context",
+    "youtubeDescription": "DeepSeek just released V4 with open weights in three sizes: Compact, Pro, and Flagship. It supports a 128 thousand token context window, and weights, code, and documentation are on GitHub today.\n\nSources:\n- DeepSeek-V4 on GitHub: https://github.com/deepseek-ai/DeepSeek-V4\n\nNarrated with an AI voice. Sources shown in the video.",
+    "youtubeTags": ["DeepSeek V4", "open weights", "open source AI", "AI news", "DeepSeek", "context window", "local LLM"],
+    "instagramCaption": "DeepSeek V4 is here with open weights, three sizes, and a 128 thousand token context window. #AI #DeepSeek #OpenSourceAI #LLM\n\nNarrated with an AI voice. Sources shown in the video.",
+    "hashtags": ["#AI", "#DeepSeek", "#OpenSourceAI", "#LLM"],
+    "coverText": "DeepSeek V4 goes open weights in three sizes",
+    "firstComment": "What would you build with a 128 thousand token context window?",
+    "aiDisclosureRequired": true
+  },
+  "sources": [
+    { "title": "DeepSeek-V4 on GitHub", "url": "https://github.com/deepseek-ai/DeepSeek-V4" },
+    { "title": "Hacker News discussion", "url": "https://news.ycombinator.com/item?id=46000001" }
+  ],
+  "claims": [
+    { "text": "DeepSeek-V4 is released under open weights.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "quote": "DeepSeek-V4 is released under open weights." },
+    { "text": "The family is available in three sizes: Compact, Pro, and Flagship.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "quote": "The family is available in three sizes: Compact, Pro, and Flagship." },
+    { "text": "Weights, code, and documentation are available today on GitHub.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "quote": "Weights, code, and documentation are available today on GitHub." },
+    { "text": "Developers can download every version and run it locally.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "quote": "Developers can download every version and run it locally." },
+    { "text": "Teams can inspect the architecture and fine-tune it with their own data today.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "quote": "Teams can inspect the architecture and fine-tune it with their own data today." },
+    { "text": "DeepSeek-V4 supports a context window of 128 thousand tokens.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "quote": "DeepSeek-V4 supports a context window of 128 thousand tokens." },
+    { "text": "Long research papers and entire codebases fit inside one prompt.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "quote": "Long research papers and entire codebases fit inside one prompt." },
+    { "text": "Small teams can test frontier style tools on ordinary hardware without a sales call.", "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-V4", "quote": "Small teams can test frontier style tools on ordinary hardware without a sales call." }
+  ]
+}
