@@ -1151,7 +1151,7 @@ it("derives dedupe and company-repeat signals from draft files, ignoring cancell
   expect(memory.findDuplicate({ entities: ["model:deepseek-v4"] }, 7)).toBeNull();
   expect(memory.yesterdayAutoCompany()).toBe("qwen");
   expect([...memory.companiesUsedWithin(7)]).toEqual(["qwen"]);
-  expect(memory.recent(30).map((e) => e.day).sort()).toEqual(["2026-12-10", "2026-12-26", "2026-12-26"]);
+  expect(memory.recent(30).map((e) => e.day).sort()).toEqual(["2026-12-10", "2026-12-26"]);
 });
 ```
 
@@ -1225,7 +1225,7 @@ export type DraftRecord = z.infer<typeof DraftRecordSchema>;
 import { DraftRecordSchema, type DraftRecord, type DraftStatus } from "./schemas";
 
 // partially_published / publish_failed -> publishing is only for the manual `retry_platform` action
-// (failed platforms only, same idempotency keys). All other edges are automatic pipeline flows.
+// (failed platforms only, via Zernio's post retry endpoint). All other edges are automatic pipeline flows.
 const ALLOWED: Record<DraftStatus, readonly DraftStatus[]> = {
   planned: ["scripted", "failed"],
   scripted: ["verified", "held_fact_check", "failed"],
