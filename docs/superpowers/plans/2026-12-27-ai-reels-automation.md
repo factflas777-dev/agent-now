@@ -5486,13 +5486,13 @@ Fixture model responses — `FixtureModelRunner` resolves `plan.json` for the pl
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { FixtureTtsProvider } from "../../../src/audio/fixtureTts";
-import { buildTimeline, type TimelineInputSegment } from "../../../src/audio/service";
-import { loadConfig } from "../../../src/config";
-import { DraftScriptSchema, EditorialPlanSchema, FactCheckResultSchema } from "../../../src/editorial/schemas";
-import { CLUSTER_THRESHOLD, jaccard, titleTrigrams } from "../../../src/sources/cluster";
-import type { CollectResult } from "../../../src/sources/collect";
-import type { Candidate } from "../../../src/sources/normalize";
+import { FixtureTtsProvider } from "../../src/audio/fixtureTts";
+import { buildTimeline, type TimelineInputSegment } from "../../src/audio/service";
+import { loadConfig } from "../../src/config";
+import { DraftScriptSchema, EditorialPlanSchema, FactCheckResultSchema } from "../../src/editorial/schemas";
+import { CLUSTER_THRESHOLD, jaccard, titleTrigrams } from "../../src/sources/cluster";
+import type { CollectResult } from "../../src/sources/collect";
+import type { Candidate } from "../../src/sources/normalize";
 
 const root = process.cwd();
 const dir = join(root, "pipeline", "test", "fixtures", "day-001");
