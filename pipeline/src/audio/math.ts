@@ -1,0 +1,28 @@
+import { SAMPLE_RATE } from "./wav";
+
+export function rmsDb(samples: Float32Array): number {
+  if (samples.length === 0) return -120;
+  let sum = 0; for (const s of samples) sum += s * s;
+  const rms = Math.sqrt(sum / samples.length);
+  return rms <= 1e-9 ? -120 : 20 * Math.log10(rms);
+}
+
+// Loop-seam guard: if the last window is quieter/louder than the first window by more than tolerance,
+// scale the tail (20 ms ramp, bounded gain, -1 dBFS ceiling) so the audio boundary RMS gate passes.
+export function matchBoundaryRms(samples: Float32Array, sampleRate = SAMPLE_RATE, windowSec = 0.1, toleranceDb = 2.5): { deltaDb: number; gain: number } {
+  const w = Math.min(Math.floor(windowSec * sampleRate), Math.floor(samples.length / 2));
+  if (w < 1) return { deltaDb: 0, gain: 1 };
+  const headRms = Math.sqrt(samples.subarray(0, w).reduce((s, v) => s + v * v, 0) / w);
+  const tail = samples.subarray(samples.length - w);
+  const tailRms = Math.sqrt(tail.reduce((s, v) => s + v * v, 0) / w);
+  if (headRms <= 1e-5 || tailRms <= 1e-5) return { deltaDb: 0, gain: 1 };
+  const deltaDb = 20 * Math.log10(tailRms / headRms);
+  if (Math.abs(deltaDb) <= toleranceDb) return { deltaDb, gain: 1 };
+  const gain = Math.max(0.7, Math.min(1.4, headRms / tailRms));
+  const ramp = Math.min(tail.length, Math.floor(0.02 * sampleRate));
+  for (let i = 0; i < tail.length; i++) {
+    const t = ramp > 0 && i < ramp ? i / ramp : 1;
+    tail[i] = Math.max(-0.89, Math.min(0.89, (tail[i] ?? 0) * (1 + (gain - 1) * t)));
+  }
+  return { deltaDb, gain };
+}
