@@ -3505,13 +3505,12 @@ describe("caption chunking", () => {
 
 ```ts
 // pipeline/test/audio/service.test.ts
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { chunkWords } from "../../src/audio/captions";
-import { buildTimeline, matchBoundaryRms, rmsDb, runAudioStage, type TtsProvider } from "../../src/audio/service";
-import { encodeWavPcm16 } from "../../src/audio/wav";
+import { matchBoundaryRms, rmsDb, runAudioStage, type TtsProvider } from "../../src/audio/service";
 import { loadConfig } from "../../src/config";
 import type { DraftScript } from "../../src/editorial/schemas";
 import { applyTransition } from "../../src/state/transitions";
@@ -3571,7 +3570,7 @@ describe("audio service", () => {
     expect(timeline.durationSec).toBeGreaterThanOrEqual(2.04);
     expect(timeline.durationSec - 2.04).toBeLessThan(1 / 30 + 1e-9);
     expect(timeline.scenes[1]!.endSec).toBeCloseTo(timeline.durationSec, 9);
-    expect(timeline.wordCount).toBe(13);
+    expect(timeline.wordCount).toBe(12);
     const captionTotal = timeline.captionChunks.reduce((sum, c) => sum + (c.endSec - c.startSec), 0);
     expect(captionTotal).toBeCloseTo(1.8, 6);
     expect(timeline.captionChunks[0]!.text).toBe("DeepSeek just dropped V4.");
