@@ -23,6 +23,7 @@ export const TimelineSchema = z.object({
 export type Timeline = z.infer<typeof TimelineSchema>;
 
 export const AssetShotSchema = z.object({ sceneId: z.string(), file: z.string(), fallback: z.boolean(), sourceUrl: z.string().nullable(), capturedAt: z.string().nullable() });
+export type AssetShot = z.infer<typeof AssetShotSchema>;
 export const AssetsManifestSchema = z.object({ draftId: z.string(), shots: z.array(AssetShotSchema) });
 export type AssetsManifest = z.infer<typeof AssetsManifestSchema>;
 
