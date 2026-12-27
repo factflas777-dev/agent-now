@@ -2297,7 +2297,7 @@ export function buildSourceDigest(plan: EditorialPlanDraft, candidates: Candidat
 }
 
 function scriptInput(cfg: AppConfig, base: Record<string, unknown>, format: DraftScript["format"]) {
-  return { ...base, budgets: cfg.pipeline.formats[format], brand: { name: cfg.brand.name, cta: cfg.brand.cta, disclosureText: cfg.brand.disclosureText } };
+  return { ...base, format, budgets: cfg.pipeline.formats[format], brand: { name: cfg.brand.name, cta: cfg.brand.cta, disclosureText: cfg.brand.disclosureText } };
 }
 
 export async function factCheckWithRevision(model: ModelRunner, args: { cfg: AppConfig; draftId: string; format: DraftScript["format"]; title: string; angle: string; script: DraftScript; sourceDigest: unknown }): Promise<{ script: DraftScript; factCheck: FactCheckResult; revised: boolean }> {
