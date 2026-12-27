@@ -4167,6 +4167,7 @@ export async function remuxFaststart(filePath: string, runner: CommandRunner = d
 
 ```ts
 // pipeline/src/render/backend.ts
+import { cpSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
@@ -4185,14 +4186,19 @@ export interface RemotionBackend {
 
 export function createRemotionBackend(opts: { repoRoot: string; publicDir: string }): RemotionBackend {
   let serveUrl: Promise<string> | null = null;
-  const getServeUrl = (): Promise<string> => (serveUrl ??= bundle({ entryPoint: join(opts.repoRoot, "remotion", "src", "index.tsx"), publicDir: opts.publicDir, onProgress: () => undefined }));
+  const getServeUrl = (): Promise<string> => (serveUrl ??= (async () => {
+    // bundle() snapshots publicDir once; include the bundled brand fonts alongside this run's work assets.
+    const fontsDir = join(opts.repoRoot, "remotion", "public", "fonts");
+    if (existsSync(fontsDir)) cpSync(fontsDir, join(opts.publicDir, "fonts"), { recursive: true, force: true });
+    return bundle({ entryPoint: join(opts.repoRoot, "remotion", "src", "index.tsx"), publicDir: opts.publicDir, onProgress: () => undefined });
+  })());
   return {
     async renderVideo(req) {
       const url = await getServeUrl();
       const composition = await selectComposition({ serveUrl: url, id: req.compositionId, inputProps: req.inputProps });
       await renderMedia({
         composition, serveUrl: url, codec: "h264", outputLocation: req.outputLocation, inputProps: req.inputProps,
-        crf: req.crf, x264Preset: "medium", pixelFormat: "yuv420p", audioCodec: "aac", audioBitrate: req.audioBitrate,
+        crf: req.crf, x264Preset: "medium", pixelFormat: "yuv420p", colorSpace: "bt709", audioCodec: "aac", audioBitrate: req.audioBitrate as `${number}k`,
         enforceAudioTrack: true, concurrency: req.concurrency, scale: req.scale, overwrite: true, timeoutInMilliseconds: 120_000
       });
     },
@@ -4271,8 +4277,8 @@ export async function renderDraft(input: {
     const outputs: RenderOutputs = { final: join(outputDir, "final.mp4"), preview: join(outputDir, "preview.mp4"), cover: join(outputDir, "cover.jpg"), thumb: join(outputDir, "thumb.jpg") };
     let usedFallback = false;
     let lastError: unknown = null;
-    for (let attempt = 1; attempt <= 2 && lastError === null; attempt++) {
-      try { await renderAll({ cfg: input.cfg, backend, props, compositionId: primary, outputs, remux }); }
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try { await renderAll({ cfg: input.cfg, backend, props, compositionId: primary, outputs, remux }); lastError = null; break; }
       catch (err) { lastError = err; }
     }
     if (lastError !== null && primary !== "Explainer") {
