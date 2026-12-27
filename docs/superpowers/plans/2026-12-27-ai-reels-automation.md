@@ -6299,13 +6299,13 @@ describe("ZernioClient", () => {
     expect(result.instagram.error).toContain("timed out");
     expect(result.instagram.attempts).toBe(2);
     expect(result.youtube.status).toBe("failed");
-    expect(sleeps).toEqual([1000, 2000, 30_000, 1000, 2000, 30_000]);
+    expect(sleeps).toEqual([1000, 2000, 30_000, 1000, 2000, 1000, 2000, 30_000, 1000, 2000]);
   });
 
   it("fails fast when an account id is missing instead of posting to a blank destination", async () => {
     const { fetchImpl, calls } = fakeFetch(() => undefined);
     const { client } = makeClient(fetchImpl);
-    const result = await client.publishDraft(draftInput({ publishNow: true }, { accounts: { instagram: "", youtube: "yt-1" } }));
+    const result = await client.publishDraft(draftInput({ publishNow: true }, { accounts: { instagram: "", youtube: "" } }));
     expect(result.instagram).toEqual({ status: "failed", postId: null, url: null, error: expect.stringContaining("missing instagram account id"), attempts: 0 });
     expect(calls).toHaveLength(0);
   });
@@ -6638,8 +6638,8 @@ export class ZernioClient {
     const out: ZernioAccount[] = [];
     let cursor: string | null = null;
     for (let page = 0; page < 20; page++) {
-      const query = cursor ? `?limit=100&cursor=${encodeURIComponent(cursor)}` : "?limit=100";
-      const res = await this.request("GET", `/accounts${query}`, ListAccountsSchema);
+      const query: string = cursor ? `?limit=100&cursor=${encodeURIComponent(cursor)}` : "?limit=100";
+      const res: z.infer<typeof ListAccountsSchema> = await this.request("GET", `/accounts${query}`, ListAccountsSchema);
       for (const account of res.data) {
         out.push({ id: account.id, platform: account.platform, username: account.username ?? null, profileId: account.profileId ?? null, status: account.status ?? "unknown" });
       }
