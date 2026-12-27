@@ -1,5 +1,6 @@
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import * as cheerio from "cheerio";
+import { FetchBlockedError, FetchTooLargeError, safeFetchText } from "./safeFetch";
 import type { AdapterContext, RawItem, SourceDef } from "./types";
 
 const AI_KEYWORD_RE = /\b(ai|llm|agent|model|transformer|inference|reasoning|diffusion|vision|multimodal|reinforcement)\b/i;
@@ -282,6 +283,56 @@ async function collectPageContext(source: SourceDef, ctx: AdapterContext): Promi
   const text = [title, description, bodyText].filter(Boolean).join("\n");
   return [{ title, url: finalUrl, excerpt: text.slice(0, 2_000), fullText: text.slice(0, 20_000), publishedAt: null, author: null }];
 }
+
+function isTransientFetchError(err: unknown): boolean {
+  if (err instanceof FetchBlockedError || err instanceof FetchTooLargeError) return false;
+  if (err instanceof Error) {
+    const statusMatch = /^HTTP (\d{3})\b/.exec(err.message);
+    if (statusMatch) {
+      const status = Number(statusMatch[1]);
+      return status === 429 || status >= 500;
+    }
+    return true;
+  }
+  return false;
+}
+
+async function fetchTextWithRetry(url: string): Promise<string> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      return (await safeFetchText(url, { timeoutMs: 20_000, maxBytes: 5 * 1024 * 1024 })).text;
+    } catch (err) {
+      lastError = err;
+      if (attempt === 1 || !isTransientFetchError(err)) throw err;
+    }
+  }
+  throw lastError;
+}
+
+export const defaultAdapterContext: AdapterContext = {
+  async getText(url: string): Promise<string> {
+    return fetchTextWithRetry(url);
+  },
+  async getJson<T = unknown>(url: string): Promise<T> {
+    return JSON.parse(await fetchTextWithRetry(url)) as T;
+  },
+  async renderPage(url: string): Promise<{ finalUrl: string; html: string }> {
+    const { chromium } = await import("playwright");
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      try {
+        await page.goto(url, { timeout: 15_000, waitUntil: "domcontentloaded" });
+        return { finalUrl: page.url(), html: await page.content() };
+      } finally {
+        await page.close();
+      }
+    } finally {
+      await browser.close();
+    }
+  }
+};
 
 export async function collectSource(source: SourceDef, ctx: AdapterContext): Promise<RawItem[]> {
   switch (source.adapter) {
