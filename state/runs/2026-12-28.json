@@ -1,0 +1,52 @@
+{
+  "runId": "2026-12-28",
+  "day": "2026-12-28",
+  "mode": "live",
+  "updatedAt": "2026-12-28T07:41:33.603Z",
+  "commands": [
+    {
+      "command": "reconcile",
+      "args": {
+        "date": "2026-12-28"
+      },
+      "startedAt": "2026-12-28T07:41:25.198Z",
+      "finishedAt": "2026-12-28T07:41:26.233Z",
+      "durationMs": 1035,
+      "ok": true,
+      "error": null
+    },
+    {
+      "command": "collect",
+      "args": {
+        "date": "2026-12-28"
+      },
+      "startedAt": "2026-12-28T07:41:26.513Z",
+      "finishedAt": "2026-12-28T07:41:32.126Z",
+      "durationMs": 5613,
+      "ok": true,
+      "error": null
+    },
+    {
+      "command": "editorial",
+      "args": {
+        "date": "2026-12-28"
+      },
+      "startedAt": "2026-12-28T07:41:32.663Z",
+      "finishedAt": "2026-12-28T07:41:32.988Z",
+      "durationMs": 325,
+      "ok": false,
+      "error": "No allowed model tier is active (check keys, allowlists and the :free suffix)"
+    },
+    {
+      "command": "notify",
+      "args": {
+        "date": "2026-12-28"
+      },
+      "startedAt": "2026-12-28T07:41:33.455Z",
+      "finishedAt": "2026-12-28T07:41:33.603Z",
+      "durationMs": 148,
+      "ok": false,
+      "error": "Missing TELEGRAM_CHAT_ID"
+    }
+  ]
+}
