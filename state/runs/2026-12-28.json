@@ -2,7 +2,7 @@
   "runId": "2026-12-28",
   "day": "2026-12-28",
   "mode": "live",
-  "updatedAt": "2026-12-28T07:41:33.603Z",
+  "updatedAt": "2026-12-28T12:32:04.037Z",
   "commands": [
     {
       "command": "reconcile",
@@ -47,6 +47,15 @@
       "durationMs": 148,
       "ok": false,
       "error": "Missing TELEGRAM_CHAT_ID"
+    },
+    {
+      "command": "reconcile",
+      "args": {},
+      "startedAt": "2026-12-28T12:32:02.554Z",
+      "finishedAt": "2026-12-28T12:32:04.037Z",
+      "durationMs": 1483,
+      "ok": true,
+      "error": null
     }
   ]
 }
