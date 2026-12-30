@@ -2,7 +2,7 @@
   "runId": "2026-12-30",
   "day": "2026-12-30",
   "mode": "live",
-  "updatedAt": "2026-12-29T21:25:48.976Z",
+  "updatedAt": "2026-12-30T11:18:39.528Z",
   "commands": [
     {
       "command": "maintenance",
@@ -10,6 +10,15 @@
       "startedAt": "2026-12-29T21:25:47.892Z",
       "finishedAt": "2026-12-29T21:25:48.976Z",
       "durationMs": 1084,
+      "ok": true,
+      "error": null
+    },
+    {
+      "command": "reconcile",
+      "args": {},
+      "startedAt": "2026-12-30T11:18:38.405Z",
+      "finishedAt": "2026-12-30T11:18:39.528Z",
+      "durationMs": 1123,
       "ok": true,
       "error": null
     }
