@@ -1,0 +1,17 @@
+{
+  "runId": "2027-01-03",
+  "day": "2027-01-03",
+  "mode": "live",
+  "updatedAt": "2027-01-02T19:34:20.918Z",
+  "commands": [
+    {
+      "command": "maintenance",
+      "args": {},
+      "startedAt": "2027-01-02T19:34:19.944Z",
+      "finishedAt": "2027-01-02T19:34:20.918Z",
+      "durationMs": 974,
+      "ok": true,
+      "error": null
+    }
+  ]
+}
